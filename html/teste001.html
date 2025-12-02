@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>calculadora interativa</h1>
+    <input type="number" id="num1" placeholder="Primeiro número">
+    <input type="number" id="num2" placeholder="Segundo número">
+    <select id="operation">
+        <option value="add">Adicionar</option>
+        <option value="subtract">Subtrair</option>
+        <option value="multiply">Multiplicar</option>
+        <option value="divide">Dividir</option>
+    </select>
+    <button onclick="calculate()">Calcular</button>
+    <h2 id="result">Resultado: </h2>
+    <script>
+        function calculate(){
+            let num1=parseFloat(document.getElementById("num1").value);
+            let num2=parseFloat(document.getElementById("num2").value);
+            let operation=document.getElementById("operation").value;
+            let result1;
+            let calc;
+            result.innerHTML="";
+            switch(operation){
+                case "add":
+                    result1=num1+num2;
+                    calc="+"
+                    break;
+                case "subtract":
+                    result1=num1-num2;
+                    calc="-"
+                    break;
+                case "multiply":
+                    result1=num1*num2;
+                    calc="x"
+                    break;
+                case "divide":
+                    if(num2!==0){
+                        result1=num1/num2;
+                        calc="/"
+                    }else{
+                        result1="Erro: Divisão por zero";
+                    }
+                    break;
+                default:
+                    result1="Operação inválida";
+            }
+            let texto = `<h3>Resultado de ${num1} ${calc} ${num2}</h3>`;
+            texto += result1
+            result.innerHTML = texto;
+        }
+
+    </script>
+</body>
+</html>
